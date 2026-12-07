@@ -20,12 +20,5 @@
       "datasourceTemplate": "docker",
       "depNameTemplate": "camunda/camunda"
     }
-  ],
-  "packageRules": [
-    {
-      // The provider is built for the Camunda 8.10 API: take only its patch releases
-      "matchPackageNames": ["camunda/camunda"],
-      "allowedVersions": "/^8\\.10\\.\\d+$/"
-    }
   ]
 }
