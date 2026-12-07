@@ -233,6 +233,7 @@ var authorizationResourceTypes = []camunda.ResourceTypeEnum{
 	camunda.ResourceTypeEnumGROUP,
 	camunda.ResourceTypeEnumMAPPINGRULE,
 	camunda.ResourceTypeEnumMESSAGE,
+	camunda.ResourceTypeEnumPROBE,
 	camunda.ResourceTypeEnumPROCESSDEFINITION,
 	camunda.ResourceTypeEnumRESOURCE,
 	camunda.ResourceTypeEnumROLE,
