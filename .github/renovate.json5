@@ -2,4 +2,30 @@
   "extends": ["config:recommended"],
   // Automerge dependency updates if the CI is passing
   "automerge": true,
+  "customManagers": [
+    {
+      // The Camunda version the acceptance tests run against: the matrix entry in the test workflow
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/test\\.yml$/"],
+      "matchStrings": ["camunda:\\s*\\n\\s*- \"(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "camunda/camunda"
+    },
+    {
+      // The default Camunda version of the local docker compose setup (the ${CAMUNDA_VERSION:-x}
+      // default is not an image tag that the docker-compose manager can read)
+      "customType": "regex",
+      "managerFilePatterns": ["/^docker-compose/compose\\.yml$/"],
+      "matchStrings": ["image: camunda/camunda:\\$\\{CAMUNDA_VERSION:-(?<currentValue>[^}]+)\\}"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "camunda/camunda"
+    }
+  ],
+  "packageRules": [
+    {
+      // The provider is built for the Camunda 8.10 API: take only its patch releases
+      "matchPackageNames": ["camunda/camunda"],
+      "allowedVersions": "/^8\\.10\\.\\d+$/"
+    }
+  ]
 }
