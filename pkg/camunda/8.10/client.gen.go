@@ -2518,6 +2518,7 @@ func (e PartitionState) Valid() bool {
 // Defines values for PermissionTypeEnum.
 const (
 	PermissionTypeEnumACCESS                                       PermissionTypeEnum = "ACCESS"
+	PermissionTypeEnumANSWER                                       PermissionTypeEnum = "ANSWER"
 	PermissionTypeEnumCANCELPROCESSINSTANCE                        PermissionTypeEnum = "CANCEL_PROCESS_INSTANCE"
 	PermissionTypeEnumCLAIM                                        PermissionTypeEnum = "CLAIM"
 	PermissionTypeEnumCLAIMUSERTASK                                PermissionTypeEnum = "CLAIM_USER_TASK"
@@ -2559,6 +2560,7 @@ const (
 	PermissionTypeEnumREADUSERTASK                                 PermissionTypeEnum = "READ_USER_TASK"
 	PermissionTypeEnumRESTORE                                      PermissionTypeEnum = "RESTORE"
 	PermissionTypeEnumREVEAL                                       PermissionTypeEnum = "REVEAL"
+	PermissionTypeEnumSUSPENDPROCESSDEFINITION                     PermissionTypeEnum = "SUSPEND_PROCESS_DEFINITION"
 	PermissionTypeEnumSUSPENDPROCESSINSTANCE                       PermissionTypeEnum = "SUSPEND_PROCESS_INSTANCE"
 	PermissionTypeEnumUPDATE                                       PermissionTypeEnum = "UPDATE"
 	PermissionTypeEnumUPDATEPROCESSINSTANCE                        PermissionTypeEnum = "UPDATE_PROCESS_INSTANCE"
@@ -2570,6 +2572,8 @@ const (
 func (e PermissionTypeEnum) Valid() bool {
 	switch e {
 	case PermissionTypeEnumACCESS:
+		return true
+	case PermissionTypeEnumANSWER:
 		return true
 	case PermissionTypeEnumCANCELPROCESSINSTANCE:
 		return true
@@ -2652,6 +2656,8 @@ func (e PermissionTypeEnum) Valid() bool {
 	case PermissionTypeEnumRESTORE:
 		return true
 	case PermissionTypeEnumREVEAL:
+		return true
+	case PermissionTypeEnumSUSPENDPROCESSDEFINITION:
 		return true
 	case PermissionTypeEnumSUSPENDPROCESSINSTANCE:
 		return true
@@ -2925,6 +2931,7 @@ const (
 	ResourceTypeEnumGROUP                          ResourceTypeEnum = "GROUP"
 	ResourceTypeEnumMAPPINGRULE                    ResourceTypeEnum = "MAPPING_RULE"
 	ResourceTypeEnumMESSAGE                        ResourceTypeEnum = "MESSAGE"
+	ResourceTypeEnumPROBE                          ResourceTypeEnum = "PROBE"
 	ResourceTypeEnumPROCESSDEFINITION              ResourceTypeEnum = "PROCESS_DEFINITION"
 	ResourceTypeEnumRESOURCE                       ResourceTypeEnum = "RESOURCE"
 	ResourceTypeEnumROLE                           ResourceTypeEnum = "ROLE"
@@ -2967,6 +2974,8 @@ func (e ResourceTypeEnum) Valid() bool {
 	case ResourceTypeEnumMAPPINGRULE:
 		return true
 	case ResourceTypeEnumMESSAGE:
+		return true
+	case ResourceTypeEnumPROBE:
 		return true
 	case ResourceTypeEnumPROCESSDEFINITION:
 		return true

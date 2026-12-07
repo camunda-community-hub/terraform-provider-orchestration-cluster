@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -243,5 +244,21 @@ func TestResourceTypeEnumValidator_AcceptsListedTypes(t *testing.T) {
 		if !strings.Contains(authorizationResourceTypesMarkdown(), want) {
 			t.Errorf("description does not list %s", want)
 		}
+	}
+}
+
+func TestPermissionTypeEnumSetValidator_AcceptsPatchReleasePermissions(t *testing.T) {
+	for _, permission := range []string{"ANSWER", "SUSPEND_PROCESS_DEFINITION"} {
+		t.Run(permission, func(t *testing.T) {
+			resp := &validator.SetResponse{}
+			permissionTypeEnumSetValidator{}.ValidateSet(context.Background(), validator.SetRequest{
+				Path:        path.Root("permission_types"),
+				ConfigValue: types.SetValueMust(types.StringType, []attr.Value{types.StringValue(permission)}),
+			}, resp)
+
+			if resp.Diagnostics.HasError() {
+				t.Fatalf("%s rejected: %v", permission, resp.Diagnostics)
+			}
+		})
 	}
 }
