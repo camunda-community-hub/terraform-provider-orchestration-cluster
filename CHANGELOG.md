@@ -1,3 +1,9 @@
+## 0.5.0 (December 7, 2026)
+
+ENHANCEMENTS:
+
+* `orchestration_cluster_authorization`: `resource_type` now accepts `PROBE`, and `permission_types` now accepts `ANSWER` and `SUSPEND_PROCESS_DEFINITION`. The Camunda 8.10 API gained these values in 8.10.11, and the provider rejected them at plan time.
+
 ## 0.4.0 (November 21, 2026)
 
 ENHANCEMENTS:
